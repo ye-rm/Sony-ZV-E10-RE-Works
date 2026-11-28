@@ -2,11 +2,14 @@
 
 [English](README.md) | 简体中文
 
-**更新日期**：2026-11-27
+**更新日期**：2026-11-28
 
 本仓库收录针对 **Sony ZV-E10 一代（ILCE-ZV-E10）** 的公开逆向研究、工具与兼容性补丁。ZV-E10 II 属于不同机型，仅当项目明确覆盖一代时才会收录。本仓库仅提供外部项目索引，不分发任何固件或第三方代码，亦与 Sony 无关。
 
-> **初步审查稿 · 2026-11-18**：下列项目为候选项，尚未完成完整的许可证合规审计。除特别注明外，功能与验证状态均来自项目作者说明。[ye-rm](https://github.com/ye-rm) 已初步测试软件兼容性补丁与 5 GHz Wi-Fi 解锁功能。欢迎在正式收录前参与审查与反馈。
+> [!WARNING]
+> 本仓库中部分项目尚未经验证，尚不能稳定复现，使用相关工具或修改有可能损坏相机固件并导致相机失去保修。若相机固件损坏，在某些情况下可通过 [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) 等项目进入 fastboot 模式恢复固件。具体需要的硬件一般为：树莓派 Pico RP2040、面包板、Type-C 公座 24-pin 测试板、杜邦线（公对母，10 根足够）、470 Ω 电阻两个、5.1 kΩ 电阻一个（具体接线与操作详见对应项目仓库）。
+
+> **初步审查稿 · 2026-11-28**：下列项目为候选项，尚未完成完整的许可证合规审计。除特别注明外，功能与验证状态均来自项目作者说明。[ye-rm](https://github.com/ye-rm) 已初步测试软件兼容性补丁、5 GHz Wi-Fi 解锁功能及 [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT)。欢迎在正式收录前参与审查与反馈。
 
 ## 收录范围与审查标准
 
@@ -33,7 +36,7 @@
 | [Mrliujunwen/zve10-shutter-sound-tool](https://github.com/Mrliujunwen/zve10-shutter-sound-tool) | Windows 源码工具，用于管理已安装对应电子快门音效补丁的相机音效与音量（工具本身不安装补丁）。<br>**适用固件**：仅限项目指定的 2.02 补丁固件。 | **限制**：作者说明重构后的协议层尚未在实机复测。 | 原创代码与合成示例采用 MIT（见 [LICENSE](https://github.com/Mrliujunwen/zve10-shutter-sound-tool/blob/main/LICENSE) 与 [NOTICE](https://github.com/Mrliujunwen/zve10-shutter-sound-tool/blob/main/licenses/NOTICE.md)）；不含 Sony 资源及可选第三方音频的再分发许可。 |
 | [ivica00/bionz-x-research](https://github.com/ivica00/bionz-x-research) | BIONZ X（CXD90045）同平台研究，涵盖 QEMU 与 Unicorn 仿真、一代 ZV-E10 固件映射与可选 QEMU 适配菜单回放，并已合入一代 ZV-E10 纯 RAM 注入的 MTF2 主菜单与 12 格 Fn 触控修改（[ZV-E10 文档](https://github.com/ivica00/bionz-x-research/blob/main/tools/native_camera/zve10/README.md)）。<br>**适用固件（ZV-E10 触控修改）**：2.02、2.03。 | **作者自测**：主菜单和 12 格 Fn 触控已在 2.02/2.03 通过内存注入实机跑通（重启失效）。<br>**限制**：Mod Loader 未在 ZV-E10 上测试；点击 Fn 连续滑块弹窗（如 ISO）会崩溃；暂不支持「我的菜单」（第 6 栏）。 | MIT。跨机型一代 ZV-E10 映射见 [PLATFORM_MODEL.md](https://github.com/ivica00/bionz-x-research/blob/main/docs/PLATFORM_MODEL.md)。 |
 | [XiaoQAQ10086/ZV-E10-Firmware-Research](https://github.com/XiaoQAQ10086/ZV-E10-Firmware-Research) | Windows 安装框架，提供写入前检查、备份与回滚功能。<br>**适用固件**：2.02、2.03。 | **作者自测**：在一台 2.03 相机冷启动后恢复了 5 GHz 菜单，快门音实验测通写入与回滚。<br>**限制**：未测试实际 5 GHz 无线连接；替换的快门音未能播放。 | MIT。上游署名及组件许可见 [NOTICE](https://github.com/XiaoQAQ10086/ZV-E10-Firmware-Research/blob/main/NOTICE.md)。 |
-| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | 将 ZV-1M2 的 ASTRA 触控界面实验性移植到一代 ZV-E10，提供[运行时适配层](https://raw.githubusercontent.com/nolan2628/ZVE10-Astra-Public/main/src/appFwBoot_g4host.c)、QEMU 网页触控界面以及构建、fastboot 刷写与恢复工具（近期更新加入了看门狗保活、分片刷写提速与按键映射修复）。<br>**固件基线**：ZV-E10 2.03。 | **作者自测**：实机可显示新版拍摄界面和竖向菜单，触控交互目前在 QEMU 中演示。<br>**限制**：仅面向开发者，实机仍有启动/崩溃问题；需自备固件；FL/VV 创意外观尚未打通，自定义 LUT 需另寻方案。 | 仓库标注 MIT。内置第三方组件见 [THIRD_PARTY_NOTICES.md](https://github.com/nolan2628/ZVE10-Astra-Public/blob/main/THIRD_PARTY_NOTICES.md)（其中 `Sony-ZVE-10-Camtool` 无开源许可）。 |
+| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | 将 ZV-1M2 的 ASTRA 触控界面实验性移植到一代 ZV-E10，提供[运行时适配层](https://raw.githubusercontent.com/nolan2628/ZVE10-Astra-Public/main/src/appFwBoot_g4host.c)、QEMU 网页触控界面以及构建、fastboot 刷写与恢复工具（截至 2026-11-26 持续更新，加入看门狗保活、分片刷写提速、按键映射/录像修复与跨底包输入单例动态解析）。<br>**固件基线**：ZV-E10 2.03。 | **作者自测**：实机可显示新版拍摄界面和竖向菜单，触控交互目前在 QEMU 中演示。<br>**限制**：仅面向开发者，目前尚不能稳定复现，实机仍有启动/崩溃问题，不建议没有固件恢复手段（如树莓派 Pico）的人尝试；需自备固件；FL/VV 创意外观尚未打通，自定义 LUT 需另寻方案。 | 仓库标注 [GPL-3.0](https://github.com/nolan2628/ZVE10-Astra-Public/blob/main/LICENSE)（2026-11-26 由 MIT 切换）。内置第三方组件见 [THIRD_PARTY_NOTICES.md](https://github.com/nolan2628/ZVE10-Astra-Public/blob/main/THIRD_PARTY_NOTICES.md)（其中 `Sony-ZVE-10-Camtool` 无开源许可）。 |
 | [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | 实验性 `LD_PRELOAD` 运行时插件，基于 LVGL v9.2 提供半透明悬浮菜单（C1 键呼出，支持触控、180° 翻转屏与机身按键/波轮），通过 USB 临时载入 `/tmp` 运行；目前已实现 5 GHz Wi-Fi 解锁、SD 卡自定义 WAV 快门音（含拍摄小悬浮窗）及安全复位模块。<br>**适用范围**：一代 ZV-E10（运行期脚本校验 `libNetService.so` 与 `CautionConfig.so` 原厂字节；README 未明确限定固件版本号）。 | **作者自测**：Beta 版（2026-11-25），已实现的 3 个模块已在实机跑通。<br>**限制**：仅支持电脑 USB 临时载入（无永久安装，Windows 需用 Zadig 装 `libusbK` 驱动）；10 个菜单项有 7 项仍是占位；5 GHz 配置默认面向中国大陆（`CN1/CN2`）。 | 仓库标注 [MIT](https://github.com/nolan2628/ZVE10-Plugin/blob/main/LICENSE)。包含 [Sony-ZVE-10-Camtool](https://github.com/nolan2628/Sony-ZVE-10-Camtool)（无开源许可）等子模块、源自 GPL-3.0 上游的示例 WAV 及预编译 `.so`，各组件许可待核对。 |
 
 ## 软件兼容性补丁
