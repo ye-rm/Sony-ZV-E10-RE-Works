@@ -2,12 +2,23 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-03
 
 A curated index of public reverse engineering research, tools, and compatibility patches for the **first-generation Sony ZV-E10 (ILCE-ZV-E10)**. The ZV-E10 II is a different model; projects are listed only when they explicitly cover the original ZV-E10. This repository links to external projects only—it does not distribute firmware or third-party code and is not affiliated with Sony.
 
 > [!WARNING]
-> Some projects listed in this repository have not been verified and cannot yet be reliably reproduced. Using them may damage camera firmware and void your camera warranty. If camera firmware is damaged, in some cases it can be recovered by entering fastboot mode using projects such as [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit). The hardware typically required includes a Raspberry Pi Pico (RP2040), a breadboard, a 24-pin USB Type-C male breakout board, male-to-female jumper wires (10 are sufficient), two 470 Ω resistors, and one 5.1 kΩ resistor (see the respective repository for wiring and recovery steps; [reference hardware photo](image/Pico-Hardware.jpg)).
+> - **Firmware damage and warranty risk:** Some projects listed in this repository are unstable, unverified, or cannot yet be reliably reproduced. Flashing them **may damage camera firmware and void your warranty**.
+> - **Do not try unstable projects without recovery hardware:** If you do not have the hardware required to enter fastboot recovery, **do not attempt unstable or unverified projects** (see [Firmware recovery](#firmware-recovery) below).
+> - **Non-developers should not modify and flash code:** Even for projects that have been tested by the community, it is **strongly discouraged for non-developers to modify project code and flash the modified build**.
+
+## Firmware recovery
+
+If flashing or modification damages camera firmware (e.g., the camera fails to boot), in some cases it can be recovered by using dedicated hardware to enter **fastboot mode**:
+
+- **Recovery tools:** Refer to the BootROM / fastboot recovery tools provided by projects such as [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) (as well as [cokeenet/zve10-qemu](https://github.com/cokeenet/zve10-qemu)).
+- **Typical hardware required:** A Raspberry Pi Pico (RP2040), a breadboard, a 24-pin USB Type-C male breakout board, male-to-female jumper wires (10 are sufficient), two 470 Ω resistors, and one 5.1 kΩ resistor ([reference hardware photo](image/Pico-Hardware.jpg)).
+- **Parts & assembly guide:** For a detailed shopping list and step-by-step assembly instructions, see the [fastboot hardware assembly guide](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.md).
+- **Recovery procedure:** Always follow the exact wiring diagram, fastboot entry, and partition recovery instructions in the corresponding repository, and back up stock partitions beforehand whenever possible. Hardware recovery is not guaranteed to work in all damage scenarios; factory service may still be required.
 
 ## Preliminary review (2026-11-29)
 
