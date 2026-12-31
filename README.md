@@ -16,7 +16,7 @@ A curated index of public reverse engineering research, tools, and compatibility
 If flashing or modification damages camera firmware (e.g., the camera fails to boot), in some cases it can be recovered by using dedicated hardware to enter **fastboot mode**:
 
 - **Recovery tools:** Refer to the BootROM / fastboot recovery tools provided by projects such as [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) (as well as [cokeenet/zve10-qemu](https://github.com/cokeenet/zve10-qemu)).
-- **Typical hardware required:** A Raspberry Pi Pico (RP2040), a breadboard, a 24-pin USB Type-C male breakout board, male-to-female jumper wires (10 are sufficient), two 470 Ω resistors, and one 5.1 kΩ resistor ([reference hardware photo](image/Pico-Hardware.jpg)).
+- **Typical hardware required:** A Raspberry Pi Pico (RP2040), a breadboard, a 24-pin USB Type-C male breakout board, male-to-female, male to male jumper wires (10 are sufficient), two 470 Ω resistors, and one 5.1 kΩ resistor ([reference hardware photo](image/Pico-Hardware.jpg)).
 - **Parts & assembly guide:** For a detailed shopping list and step-by-step assembly instructions, see the [fastboot hardware assembly guide](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.md).
 - **Recovery procedure:** Always follow the exact wiring diagram, fastboot entry, and partition recovery instructions in the corresponding repository, and back up stock partitions beforehand whenever possible. Hardware recovery is not guaranteed to work in all damage scenarios; factory service may still be required.
 
