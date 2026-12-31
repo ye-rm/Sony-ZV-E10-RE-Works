@@ -20,6 +20,24 @@ If flashing or modification damages camera firmware (e.g., the camera fails to b
 - **Parts & assembly guide:** For a detailed shopping list and step-by-step assembly instructions, see the [fastboot hardware assembly guide](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.md).
 - **Recovery procedure:** Always follow the exact wiring diagram, fastboot entry, and partition recovery instructions in the corresponding repository, and back up stock partitions beforehand whenever possible. Hardware recovery is not guaranteed to work in all damage scenarios; factory service may still be required.
 
+### Recovery with an AI Agent
+
+If you are unsure where to start, you can use an AI Agent (such as Codex, Antigravity, Claude Code, or DeepSeek Harness) to walk you through the recovery documentation and steps for [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit):
+
+```text
+My Sony ZV-E10 (ILCE-ZV-E10) firmware is damaged and the camera cannot boot normally.
+Please help me attempt firmware recovery using https://github.com/dino2048/zv-e10-toolkit.
+
+My computer OS is <e.g., macOS / Windows 11>.
+I <already have / do not yet have> the Raspberry Pi Pico fastboot recovery hardware, and I <have / do not have> an existing partition backup.
+
+Requirements:
+1. Read the repository's README and fastboot/recovery documentation first (including hardware assembly and troubleshooting guides).
+2. Confirm what hardware, drivers, and files I need before taking any action, and warn me about risks and unsupported environments.
+3. Follow the project's official instructions strictly. Do NOT modify the toolkit's source code.
+4. Guide me one step at a time and ask for my confirmation before any step that writes to or flashes the camera.
+```
+
 ## Tested projects (2026-12-31)
 
 The table below lists projects personally tested by the maintainer. It only indicates that the project works as expected in the maintainer's setup (installed and booting normally for camera mods, or running normally for tools and software patches). If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
