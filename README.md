@@ -20,9 +20,9 @@ If flashing or modification damages camera firmware (e.g., the camera fails to b
 - **Parts & assembly guide:** For a detailed shopping list and step-by-step assembly instructions, see the [fastboot hardware assembly guide](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.md).
 - **Recovery procedure:** Always follow the exact wiring diagram, fastboot entry, and partition recovery instructions in the corresponding repository, and back up stock partitions beforehand whenever possible. Hardware recovery is not guaranteed to work in all damage scenarios; factory service may still be required.
 
-## Hardware testing (2026-12-31)
+## Tested projects (2026-12-31)
 
-Hardware testing only indicates that the maintainer was able to install the project on the camera and that it works normally after booting. If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
+The table below lists projects personally tested by the maintainer. It only indicates that the project works as expected in the maintainer's setup (installed and booting normally for camera mods, or running normally for tools and software patches). If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
 
 | Project | Test status |
 | --- | --- |
