@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-**更新日期**：2026-12-26
+**更新日期**：2026-12-31
 
 本仓库收录针对 **Sony ZV-E10 一代（ILCE-ZV-E10）** 的公开逆向研究、工具与兼容性补丁。ZV-E10 II 属于不同机型，仅当项目明确覆盖一代时才会收录。本仓库仅提供外部项目索引，不分发任何固件或第三方代码，亦与 Sony 无关。
 
@@ -20,21 +20,46 @@
 - **采购与组装指南**：所需购买的硬件清单及详细组装方法，请参阅 [fastboot 恢复硬件采购与组装指南](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.zh-CN.md)。
 - **恢复操作说明**：具体的接线核对、进入 fastboot 及分区恢复步骤请务必以对应项目仓库的文档为准，并在条件允许时提前备份原厂分区。硬件恢复不保证在所有损坏场景下均有效，必要时仍需联系官方售后维修。
 
-## 初步审查状态（2026-11-29）
+## 实机测试（2026-12-31）
 
-下列收录项目目前均为候选项，尚未完成完整的许可证合规审计。除特别注明外，功能与验证状态均来自项目作者说明。下表列出已初步实测及已知尚不稳定的项目，其余收录项目归入「其他」。欢迎在正式收录前参与审查与反馈。
+实机测试仅代表本人实机测试可以安装到相机，相机启动后功能正常，如果发现 bug 或有建议可向对应项目提交 ISSUE。本人相机固件版本为 **2.03**，全部测试均在此版本下进行。
 
-| 项目 | 测试与稳定性状态 | 说明 |
-| --- | --- | --- |
-| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 在 Windows 上以 2.03 实机（中国大陆配置）初步实测通过（[测试记录 #4](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock/issues/4)）。 |
-| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 已实机测试，确认可在相机上正常运行。 |
-| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 已初步测试使用。 |
-| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 已初步测试使用。 |
-| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 已实机测试，确认可在相机上正常运行。 |
-| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 初步实测补丁及 PR [#1](https://github.com/peiyuanix/zv-e10-creators-app-patcher/pull/1)、[#2](https://github.com/peiyuanix/zv-e10-creators-app-patcher/pull/2) 可用。 |
-| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | **已初步实测** | [ye-rm](https://github.com/ye-rm) 初步实测补丁可用。 |
-| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | **⚠️ 尚不稳定** | 维护者未实测，尚不能稳定复现；有一名用户在小红书称相机固件已损坏，已返厂维修。 |
-| 其他 | 未实测 | 其余收录项目维护者暂未实测，功能与验证状态均以项目作者说明为准（详见下文各表）。 |
+| 项目 | 测试状态 |
+| --- | --- |
+| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
+| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
+| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
+| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
+| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
+| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
+| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
+| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ 尚不稳定 |
+| 其他 | 未实测 |
+
+## 使用 AI Agent 协助安装
+
+如果不熟悉命令行操作，可以借助 AI Agent（如 Codex、Antigravity、Claude Code、DeepSeek Harness 等）协助阅读项目文档并按官方步骤完成安装。
+
+**通用提示词参考：**
+
+```text
+请协助我在 Sony ZV-E10（ILCE-ZV-E10）上安装这个项目：<项目仓库链接>。
+我的相机固件版本是 <例如 2.03>，电脑系统是 <例如 Windows 11 / macOS>。
+
+要求：
+1. 先仔细阅读该项目的 README 以及官方安装与恢复文档。
+2. 确认我的固件版本和操作系统是否受支持，在开始前列出所需环境、备份步骤与潜在风险。
+3. 严格按照项目官方说明和官方发布版本进行操作，不要修改项目源码。
+4. 分步骤执行；在任何涉及写入、刷写或修改相机的操作前，先向我说明并等待我确认。
+5. 不要执行无关操作，安装完成后协助我核对结果。
+```
+
+**安装过程中的注意事项：**
+- **确保连接稳定**：使用可靠的 USB 数据线并插稳接口，安装期间不要晃动或拔出数据线。
+- **切勿中途断电**：确保相机电量充足（电脑不要进入休眠或关机），安装过程中绝对不要关闭相机电源。
+- **不要中途关闭 Agent 应用**：在 AI Agent 明确提示当前步骤或全部安装完成前，不要关闭应用或终端窗口。
+- **不要让 AI 修改项目代码**：不要突发奇想让 AI 自行修改、魔改项目代码并刷写，请严格使用上游官方流程和发布版本。
+- **核对版本并提前备份**：务必确认相机固件版本在项目支持范围内，条件允许时先完成原厂分区备份。
 
 ## 收录范围与审查标准
 

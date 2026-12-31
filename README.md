@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-31
 
 A curated index of public reverse engineering research, tools, and compatibility patches for the **first-generation Sony ZV-E10 (ILCE-ZV-E10)**. The ZV-E10 II is a different model; projects are listed only when they explicitly cover the original ZV-E10. This repository links to external projects only—it does not distribute firmware or third-party code and is not affiliated with Sony.
 
@@ -20,21 +20,46 @@ If flashing or modification damages camera firmware (e.g., the camera fails to b
 - **Parts & assembly guide:** For a detailed shopping list and step-by-step assembly instructions, see the [fastboot hardware assembly guide](https://github.com/dino2048/zv-e10-toolkit/blob/main/fastboot/docs/beginner-assembly.md).
 - **Recovery procedure:** Always follow the exact wiring diagram, fastboot entry, and partition recovery instructions in the corresponding repository, and back up stock partitions beforehand whenever possible. Hardware recovery is not guaranteed to work in all damage scenarios; factory service may still be required.
 
-## Preliminary review (2026-11-29)
+## Hardware testing (2026-12-31)
 
-Entries below are candidates and have not undergone a full license compliance audit. Unless noted otherwise, features and validation status are reported by the project authors. The table below highlights projects with preliminary testing or known instability; all other indexed projects are grouped under `Other`. Feedback is welcome before final inclusion.
+Hardware testing only indicates that the maintainer was able to install the project on the camera and that it works normally after booting. If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
 
-| Project | Review & test status | Notes |
-| --- | --- | --- |
-| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | **Preliminarily tested** | Preliminarily tested by [ye-rm](https://github.com/ye-rm) on Windows with firmware 2.03 (mainland China config; [Report #4](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock/issues/4)). |
-| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | **Preliminarily tested** | Preliminarily tested on camera by [ye-rm](https://github.com/ye-rm) (confirmed running on hardware). |
-| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | **Preliminarily tested** | Preliminarily tested and used by [ye-rm](https://github.com/ye-rm). |
-| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | **Preliminarily tested** | Preliminarily tested and used by [ye-rm](https://github.com/ye-rm). |
-| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | **Preliminarily tested** | Preliminarily tested on camera by [ye-rm](https://github.com/ye-rm) (confirmed running on hardware). |
-| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | **Preliminarily tested** | Preliminarily tested by [ye-rm](https://github.com/ye-rm) (patch and PRs [#1](https://github.com/peiyuanix/zv-e10-creators-app-patcher/pull/1)/[#2](https://github.com/peiyuanix/zv-e10-creators-app-patcher/pull/2)). |
-| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | **Preliminarily tested** | Preliminarily tested by [ye-rm](https://github.com/ye-rm). |
-| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | **⚠️ Unstable** | Untested by maintainer; cannot yet be reliably reproduced. One user on Xiaohongshu reported damaged camera firmware requiring factory repair. |
-| Other | Untested | All other indexed projects have not been tested by the maintainer; status and features are author-reported only (see tables below). |
+| Project | Test status |
+| --- | --- |
+| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
+| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
+| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
+| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
+| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
+| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
+| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
+| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ Unstable |
+| Other | Untested |
+
+## Installing with an AI Agent
+
+If you are not familiar with command-line tools, you can use an AI Agent (such as Codex, Antigravity, Claude Code, or DeepSeek Harness) to assist with reading the repository instructions and running the official installation steps.
+
+**Reference prompt:**
+
+```text
+Please help me install <project repository URL> on my Sony ZV-E10 (ILCE-ZV-E10).
+My camera firmware version is <e.g., 2.03>, and my computer OS is <e.g., Windows 11 / macOS>.
+
+Requirements:
+1. Carefully read the project's README and official installation/recovery documentation first.
+2. Confirm that my firmware version and OS are supported, and list any prerequisites, backup steps, and risks before starting.
+3. Follow the project's official instructions and use its official release/tools as-is. Do NOT modify the project's source code.
+4. Execute one step at a time and ask for my confirmation before any step that writes to, flashes, or modifies the camera.
+5. Do not perform unnecessary operations, and help me verify the result after installation.
+```
+
+**Precautions during installation:**
+- **Keep the connection stable:** Use a reliable USB data cable and a stable port; do not unplug or bump the cable while installing.
+- **Do not lose power:** Ensure the camera battery is sufficiently charged (and the computer will not sleep or shut down). Never power off the camera mid-installation.
+- **Do not close the Agent app:** Wait until the AI Agent confirms the current step or installation has finished before closing the application or terminal.
+- **Do not modify project code:** Do not impulsively ask the AI to rewrite, tweak, or "improve" project code on the fly and flash a custom build. Use only the official upstream workflow and releases.
+- **Check firmware version & back up first:** Double-check that your camera firmware matches the project's supported version, and back up stock partitions beforehand whenever possible.
 
 ## Scope and review criteria
 
