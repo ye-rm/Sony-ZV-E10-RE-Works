@@ -11,6 +11,50 @@ A curated index of public reverse engineering research, tools, and compatibility
 > - **Do not try unstable projects without recovery hardware:** If you do not have the hardware required to enter fastboot recovery, **do not attempt unstable or unverified projects** (see [Firmware recovery](#firmware-recovery) below).
 > - **Non-developers should not modify and flash code:** Even for projects that have been tested by the community, it is **strongly discouraged for non-developers to modify project code and flash the modified build**.
 
+## Tested projects (2026-12-31)
+
+The table below lists projects personally tested by the maintainer. It only indicates that the project works as expected in the maintainer's setup (installed and booting normally for camera mods, or running normally for tools and software patches). If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
+
+| Project | Test status |
+| --- | --- |
+| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
+| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
+| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
+| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
+| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
+| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
+| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
+| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ Unstable |
+| Other | Untested |
+
+## Installing with an AI Agent
+
+> [!IMPORTANT]
+> AI can make mistakes. Do not install unstable or community-untested projects, and non-developers are strongly discouraged from using AI tools to modify project code and flash it to the camera.
+
+If you are not familiar with command-line tools, you can use an AI Agent (such as Codex, Antigravity, Claude Code, or DeepSeek Harness) to assist with reading the repository instructions and running the official installation steps.
+
+**Reference prompt:**
+
+```text
+Please help me install <project repository URL> on my Sony ZV-E10 (ILCE-ZV-E10).
+My camera firmware version is <e.g., 2.03>, and my computer OS is <e.g., Windows 11 / macOS>.
+
+Requirements:
+1. Carefully read the project's README and official installation/recovery documentation first.
+2. Confirm that my firmware version and OS are supported, and list any prerequisites, backup steps, and risks before starting.
+3. Follow the project's official instructions and use its official release/tools as-is. Do NOT modify the project's source code.
+4. Execute one step at a time and ask for my confirmation before any step that writes to, flashes, or modifies the camera.
+5. Do not perform unnecessary operations, and help me verify the result after installation.
+```
+
+**Precautions during installation:**
+- **Keep the connection stable:** Use a reliable USB data cable and a stable port; do not unplug or bump the cable while installing.
+- **Do not lose power:** Ensure the camera battery is sufficiently charged (and the computer will not sleep or shut down). Never power off the camera mid-installation.
+- **Do not close the Agent app:** Wait until the AI Agent confirms the current step or installation has finished before closing the application or terminal.
+- **Do not modify project code:** Do not impulsively ask the AI to rewrite, tweak, or "improve" project code on the fly and flash a custom build. Use only the official upstream workflow and releases.
+- **Check firmware version & back up first:** Double-check that your camera firmware matches the project's supported version, and back up stock partitions beforehand whenever possible.
+
 ## Firmware recovery
 
 If flashing or modification damages camera firmware (e.g., the camera fails to boot), in some cases it can be recovered by using dedicated hardware to enter **fastboot mode**:
@@ -37,47 +81,6 @@ Requirements:
 3. Follow the project's official instructions strictly. Do NOT modify the toolkit's source code.
 4. Guide me one step at a time and ask for my confirmation before any step that writes to or flashes the camera.
 ```
-
-## Tested projects (2026-12-31)
-
-The table below lists projects personally tested by the maintainer. It only indicates that the project works as expected in the maintainer's setup (installed and booting normally for camera mods, or running normally for tools and software patches). If you encounter bugs or have suggestions, please open an issue in the corresponding project's repository. The maintainer's camera is on firmware version **2.03**, and all tests were conducted on this version.
-
-| Project | Test status |
-| --- | --- |
-| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
-| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
-| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
-| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
-| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
-| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
-| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
-| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ Unstable |
-| Other | Untested |
-
-## Installing with an AI Agent
-
-If you are not familiar with command-line tools, you can use an AI Agent (such as Codex, Antigravity, Claude Code, or DeepSeek Harness) to assist with reading the repository instructions and running the official installation steps.
-
-**Reference prompt:**
-
-```text
-Please help me install <project repository URL> on my Sony ZV-E10 (ILCE-ZV-E10).
-My camera firmware version is <e.g., 2.03>, and my computer OS is <e.g., Windows 11 / macOS>.
-
-Requirements:
-1. Carefully read the project's README and official installation/recovery documentation first.
-2. Confirm that my firmware version and OS are supported, and list any prerequisites, backup steps, and risks before starting.
-3. Follow the project's official instructions and use its official release/tools as-is. Do NOT modify the project's source code.
-4. Execute one step at a time and ask for my confirmation before any step that writes to, flashes, or modifies the camera.
-5. Do not perform unnecessary operations, and help me verify the result after installation.
-```
-
-**Precautions during installation:**
-- **Keep the connection stable:** Use a reliable USB data cable and a stable port; do not unplug or bump the cable while installing.
-- **Do not lose power:** Ensure the camera battery is sufficiently charged (and the computer will not sleep or shut down). Never power off the camera mid-installation.
-- **Do not close the Agent app:** Wait until the AI Agent confirms the current step or installation has finished before closing the application or terminal.
-- **Do not modify project code:** Do not impulsively ask the AI to rewrite, tweak, or "improve" project code on the fly and flash a custom build. Use only the official upstream workflow and releases.
-- **Check firmware version & back up first:** Double-check that your camera firmware matches the project's supported version, and back up stock partitions beforehand whenever possible.
 
 ## Scope and review criteria
 

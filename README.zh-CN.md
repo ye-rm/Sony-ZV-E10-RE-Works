@@ -11,6 +11,50 @@
 > - **无恢复硬件切勿尝试不稳定项目**：在未备妥进入 fastboot 恢复所需的硬件前，**切勿尝试不稳定或未经验证的项目**（详见下方「[固件损坏后的恢复方法](#固件损坏后的恢复方法)」）。
 > - **非开发者切勿修改代码后刷写**：即使部分项目已经过社区测试，也**极不建议非开发者自行修改项目代码并刷写修改后的项目**。
 
+## 实测项目（2026-12-31）
+
+下表列出本人已实测的项目。仅代表在本人环境下可以正常使用（相机修改类项目可安装到相机且启动后功能正常；工具与软件补丁类项目可正常运行）。如果发现 bug 或有建议，请向对应项目提交 ISSUE。本人相机固件版本为 **2.03**，全部测试均在此版本下进行。
+
+| 项目 | 测试状态 |
+| --- | --- |
+| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
+| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
+| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
+| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
+| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
+| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
+| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
+| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ 尚不稳定 |
+| 其他 | 未实测 |
+
+## 使用 AI Agent 协助安装
+
+> [!IMPORTANT]
+> AI 有可能会犯错，不建议安装不稳定或未经社区测试过的项目，不建议非开发者使用 AI 工具修改项目代码并刷入相机。
+
+如果不熟悉命令行操作，可以借助 AI Agent（如 Codex、Antigravity、Claude Code、DeepSeek Harness 等）协助阅读项目文档并按官方步骤完成安装。
+
+**通用提示词参考：**
+
+```text
+请协助我在 Sony ZV-E10（ILCE-ZV-E10）上安装这个项目：<项目仓库链接>。
+我的相机固件版本是 <例如 2.03>，电脑系统是 <例如 Windows 11 / macOS>。
+
+要求：
+1. 先仔细阅读该项目的 README 以及官方安装与恢复文档。
+2. 确认我的固件版本和操作系统是否受支持，在开始前列出所需环境、备份步骤与潜在风险。
+3. 严格按照项目官方说明和官方发布版本进行操作，不要修改项目源码。
+4. 分步骤执行；在任何涉及写入、刷写或修改相机的操作前，先向我说明并等待我确认。
+5. 不要执行无关操作，安装完成后协助我核对结果。
+```
+
+**安装过程中的注意事项：**
+- **确保连接稳定**：使用可靠的 USB 数据线并插稳接口，安装期间不要晃动或拔出数据线。
+- **切勿中途断电**：确保相机电量充足（电脑不要进入休眠或关机），安装过程中绝对不要关闭相机电源。
+- **不要中途关闭 Agent 应用**：在 AI Agent 明确提示当前步骤或全部安装完成前，不要关闭应用或终端窗口。
+- **不要让 AI 修改项目代码**：不要突发奇想让 AI 自行修改、魔改项目代码并刷写，请严格使用上游官方流程和发布版本。
+- **核对版本并提前备份**：务必确认相机固件版本在项目支持范围内，条件允许时先完成原厂分区备份。
+
 ## 固件损坏后的恢复方法
 
 若因刷写或修改导致相机固件损坏（如无法正常开机），在部分情况下可以通过专用硬件触发进入 **fastboot 模式** 尝试恢复固件：
@@ -37,47 +81,6 @@
 3. 严格按照项目官方说明操作，不要修改工具源码。
 4. 分步骤引导我执行；在任何涉及写入或刷写相机的操作前，先向我说明并等待我确认。
 ```
-
-## 实测项目（2026-12-31）
-
-下表列出本人已实测的项目。仅代表在本人环境下可以正常使用（相机修改类项目可安装到相机且启动后功能正常；工具与软件补丁类项目可正常运行）。如果发现 bug 或有建议，请向对应项目提交 ISSUE。本人相机固件版本为 **2.03**，全部测试均在此版本下进行。
-
-| 项目 | 测试状态 |
-| --- | --- |
-| [dino2048/ZV-E10-5GHz-WiFi-Unlock](https://github.com/dino2048/ZV-E10-5GHz-WiFi-Unlock) | ✅ |
-| [dino2048/ZV-E10-Mods](https://github.com/dino2048/ZV-E10-Mods) | ✅ |
-| [dino2048/zv-e10-toolkit](https://github.com/dino2048/zv-e10-toolkit) | ✅ |
-| [dino2048/ZV-E10-Custom-LUT](https://github.com/dino2048/ZV-E10-Custom-LUT) | ✅ |
-| [nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin) | ✅ |
-| [peiyuanix/zv-e10-creators-app-patcher](https://github.com/peiyuanix/zv-e10-creators-app-patcher) | ✅ |
-| [peiyuanix/zv-e10-monitor-control-patcher](https://github.com/peiyuanix/zv-e10-monitor-control-patcher) | ✅ |
-| [nolan2628/ZVE10-Astra-Public](https://github.com/nolan2628/ZVE10-Astra-Public) | ⚠️ 尚不稳定 |
-| 其他 | 未实测 |
-
-## 使用 AI Agent 协助安装
-
-如果不熟悉命令行操作，可以借助 AI Agent（如 Codex、Antigravity、Claude Code、DeepSeek Harness 等）协助阅读项目文档并按官方步骤完成安装。
-
-**通用提示词参考：**
-
-```text
-请协助我在 Sony ZV-E10（ILCE-ZV-E10）上安装这个项目：<项目仓库链接>。
-我的相机固件版本是 <例如 2.03>，电脑系统是 <例如 Windows 11 / macOS>。
-
-要求：
-1. 先仔细阅读该项目的 README 以及官方安装与恢复文档。
-2. 确认我的固件版本和操作系统是否受支持，在开始前列出所需环境、备份步骤与潜在风险。
-3. 严格按照项目官方说明和官方发布版本进行操作，不要修改项目源码。
-4. 分步骤执行；在任何涉及写入、刷写或修改相机的操作前，先向我说明并等待我确认。
-5. 不要执行无关操作，安装完成后协助我核对结果。
-```
-
-**安装过程中的注意事项：**
-- **确保连接稳定**：使用可靠的 USB 数据线并插稳接口，安装期间不要晃动或拔出数据线。
-- **切勿中途断电**：确保相机电量充足（电脑不要进入休眠或关机），安装过程中绝对不要关闭相机电源。
-- **不要中途关闭 Agent 应用**：在 AI Agent 明确提示当前步骤或全部安装完成前，不要关闭应用或终端窗口。
-- **不要让 AI 修改项目代码**：不要突发奇想让 AI 自行修改、魔改项目代码并刷写，请严格使用上游官方流程和发布版本。
-- **核对版本并提前备份**：务必确认相机固件版本在项目支持范围内，条件允许时先完成原厂分区备份。
 
 ## 收录范围与审查标准
 
